@@ -141,7 +141,7 @@ function App() {
           <p className="intro">HELLO, I'M</p>
 
           <h1>
-            Ramu <span>Prasad</span> <span>Patel</span>
+            <span> Ramu </span> Prasad <span>Patel</span>
           </h1>
 
           <h2>
@@ -235,9 +235,13 @@ function App() {
             transition={{ duration: 0.7 }}
           >
             <div className="about-image-box">
-              <UserRound size={100} />
-              <span>R P</span>
+              <img
+                src="about.jpeg"
+                alt="Ramu Prasad Patel"
+                className="about-profile-photo"
+              />
             </div>
+
             <div className="about-decoration"></div>
           </motion.div>
 
@@ -438,9 +442,7 @@ function App() {
               whileHover={{ y: -8 }}
             >
               <div className={`project-preview ${project.style}`}>
-                <span className="project-number">
-                  PROJECT {project.number}
-                </span>
+                <span className="project-number">PROJECT {project.number}</span>
 
                 <div className="project-preview-icon">
                   <Code2 size={65} />
@@ -448,9 +450,7 @@ function App() {
 
                 <h3>{project.name}</h3>
 
-                <span className="preview-category">
-                  {project.category}
-                </span>
+                <span className="preview-category">{project.category}</span>
               </div>
 
               <div className="project-info">
@@ -544,43 +544,42 @@ function App() {
           </a>
         </div>
 
-  <form className="contact-form" onSubmit={handleSubmit}>
-    <h3>Send Me a Message</h3>
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <h3>Send Me a Message</h3>
 
-    <input
-      type="text"
-      name="name"
-      placeholder="Your Name"
-      value={formData.name}
-      onChange={handleChange}
-      required
-    />
+          <input
+            type="text"
+            name="name"
+            placeholder="Your Name"
+            value={formData.name}
+            onChange={handleChange}
+            required
+          />
 
-    <input
-      type="email"
-      name="email"
-      placeholder="Your Email"
-      value={formData.email}
-      onChange={handleChange}
-      required
-    />
+          <input
+            type="email"
+            name="email"
+            placeholder="Your Email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
 
-    <textarea
-      name="message"
-      placeholder="Your Message"
-      rows="5"
-      value={formData.message}
-      onChange={handleChange}
-      required
-    />
+          <textarea
+            name="message"
+            placeholder="Your Message"
+            rows="5"
+            value={formData.message}
+            onChange={handleChange}
+            required
+          />
 
-    <button type="submit" disabled={loading}>
-      {loading ? "Sending..." : "Send Message"}
-    </button>
+          <button type="submit" disabled={loading}>
+            {loading ? "Sending..." : "Send Message"}
+          </button>
 
-    {status && <p>{status}</p>}
-  </form>
-
+          {status && <p>{status}</p>}
+        </form>
       </section>
 
       {/* BOTTOM TECH STACK */}
